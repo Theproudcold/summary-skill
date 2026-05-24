@@ -2,6 +2,10 @@
 
 Use this reference when installing or adapting the skill for Codex, Claude Code, OpenCode, or another Agent Skills-compatible tool.
 
+## 中文提示
+
+这份文档主要说明“同一份 skill 怎么在不同平台上共用”。如果你只想快速安装或查看目录，优先看 [README.md](../README.md)。
+
 ## Portable Core
 
 Keep `SKILL.md` portable:

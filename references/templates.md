@@ -2,6 +2,58 @@
 
 Use these templates as starting points. Keep notes concise and delete sections that do not apply.
 
+Default to Chinese headings when the user's working language is Chinese. Preserve code identifiers, commands, paths, package names, API names, logs, and error messages exactly.
+
+## Custom Template Rules
+
+Users can add custom templates. The agent should scan custom template directories before using built-in templates.
+
+Default custom template directories:
+
+- Project: `.summary-skill/templates/`
+- Legacy project: `.codex/summary-skill/templates/`
+- Global: `~/.config/summary-skill/templates/`
+- Legacy global: `~/.codex/summary-skill/templates/`
+
+Each custom template should start with a short selector block:
+
+```md
+---
+template_name: frontend-task-summary
+summary_kind: task
+scope: frontend
+language: zh-CN
+destination: project
+tags:
+  - template/frontend
+  - type/task-summary
+---
+```
+
+Selection rules:
+
+- Prefer exact `summary_kind` and `scope` matches.
+- Prefer matching `language`; use `auto` only when the template is language-neutral.
+- Prefer project templates over global templates.
+- Prefer narrower templates over generic templates.
+- If a user explicitly names a template, use that template.
+- If no custom template fits, use the built-in template.
+- Do not overwrite custom templates unless the user explicitly asks.
+
+When the user asks to append a template, create a new Markdown file with a clear filename:
+
+```text
+<summary-kind>-<scope>-<short-purpose>.md
+```
+
+Example:
+
+```text
+task-frontend-component-change.md
+debugging-backend-api-incident.md
+knowledge-architecture-decision.md
+```
+
 ## Task Summary
 
 ```md
@@ -10,35 +62,39 @@ type: task-summary
 project: <project-name>
 created: YYYY-MM-DD
 summary_kind: task
+language: zh-CN
+scope: <frontend|backend|shared|project>
+source_files:
+  - <path-or-url>
 tags:
   - type/task-summary
 ---
 
-# <short title>
+# <简短标题>
 
-## Context
+## 背景
 
-<Why this work was done.>
+<为什么做这次工作。>
 
-## Completed Work
+## 完成内容
 
-- <What changed.>
+- <改了什么。>
 
-## Technical Decisions
+## 技术决策
 
-- <Decision and reason.>
+- <决策和原因。>
 
-## Verification
+## 验证
 
 - `<command>`: <result>
 
-## Risks And Follow-Ups
+## 风险与后续
 
-- <Remaining risk or next step.>
+- <剩余风险或下一步。>
 
-## Related
+## 关联
 
-- <Links to commits, files, project notes, or Obsidian wikilinks.>
+- <提交、文件、项目笔记或 Obsidian wikilinks。>
 ```
 
 ## Project Summary
@@ -49,43 +105,47 @@ type: project-summary
 project: <project-name>
 created: YYYY-MM-DD
 summary_kind: project
+language: zh-CN
+scope: project
+source_files:
+  - <path-or-url>
 tags:
   - type/project-summary
 ---
 
-# <project-name> Project Summary
+# <project-name> 项目总结
 
-## Purpose
+## 项目目标
 
-<What this project is for.>
+<这个项目解决什么问题。>
 
-## Repository Shape
+## 仓库结构
 
-<Important directories, entry points, packages, services, or modules.>
+<重要目录、入口、包、服务或模块。>
 
-## Current State
+## 当前状态
 
-<What exists now and how complete it is.>
+<当前已经有什么，完成度如何。>
 
-## Main Components
+## 主要模块
 
-- <Component>: <responsibility>
+- <模块>: <职责>
 
-## Key Decisions
+## 关键决策
 
-- <Decision>: <trade-off or reason>
+- <决策>: <取舍或原因>
 
-## Verification And Quality
+## 验证与质量
 
-- <Checks that passed or still need to run.>
+- <已通过或仍需执行的检查。>
 
-## Open Risks
+## 未决风险
 
-- <Risk or unknown.>
+- <风险或未知点。>
 
-## Reusable Lessons
+## 可复用经验
 
-- <Potential knowledge note candidates.>
+- <可提炼成知识卡片的经验。>
 ```
 
 ## Knowledge Note
@@ -96,6 +156,7 @@ type: knowledge-note
 project: <project-name>
 domain: <domain>
 created: YYYY-MM-DD
+language: zh-CN
 source: <source-note-or-project>
 status: distilled
 tags:
@@ -103,28 +164,41 @@ tags:
   - domain/<domain>
 ---
 
-# <reusable lesson title>
+# <可复用经验标题>
 
-## Principle
+## 核心原则
 
-<The reusable lesson in one or two sentences.>
+<用一两句话说明这条经验。>
 
-## When To Use
+## 适用场景
 
-<Signals that this applies.>
+<什么情况下适用。>
 
-## Pattern
+## 做法
 
-<Steps, checklist, or implementation pattern.>
+<步骤、检查清单或实现模式。>
 
-## Example
+## 示例
 
-<Concrete example from the project, with links when useful.>
+<来自项目的具体例子，必要时加链接。>
 
-## Related
+## 关联
 
 - [[<related-note>]]
 ```
+
+## Language Variants
+
+If the target note should be English, translate headings but keep the same structure:
+
+- `背景` -> `Context`
+- `完成内容` -> `Completed Work`
+- `技术决策` -> `Technical Decisions`
+- `验证` -> `Verification`
+- `风险与后续` -> `Risks And Follow-Ups`
+- `关联` -> `Related`
+
+If the user asks for bilingual output, keep headings in the primary language and add short bilingual explanations inside sections. Do not duplicate the entire note in two languages unless explicitly requested.
 
 ## SUMMARY_INDEX Entry
 
@@ -132,6 +206,15 @@ tags:
 | Date | Type | Title | Notes |
 | --- | --- | --- | --- |
 | YYYY-MM-DD | task | [title](./YYYY-MM-DD-title.md) | short note |
+```
+
+## Collision Rule
+
+If the same source file or same day produces multiple summaries, do not overwrite the first note. Create sibling notes with a clear suffix and link them in the index.
+
+```md
+| YYYY-MM-DD | task | [title-frontend](./YYYY-MM-DD-title-frontend.md) | frontend summary |
+| YYYY-MM-DD | task | [title-backend](./YYYY-MM-DD-title-backend.md) | backend summary |
 ```
 
 ## Decision Table

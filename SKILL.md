@@ -18,6 +18,22 @@ Use this skill to turn completed technical work into useful Markdown records. Fa
 - Ask only when required; reuse project or global configuration when available.
 - Do not force an Obsidian organization method. Recommend defaults, but let the user choose.
 
+## Language Policy
+
+Choose the note language before selecting or writing a template.
+
+Language priority:
+
+1. User's explicit request in the current message.
+2. Project or global config `language.noteLanguage`.
+3. Existing summaries in the target folder.
+4. Obsidian vault language conventions.
+5. User's conversation language.
+
+Use Chinese headings and Chinese prose when the user works in Chinese. Keep code identifiers, commands, file paths, package names, API names, errors, logs, and commit hashes unchanged. For mixed Chinese/English projects, write explanations in Chinese and preserve technical nouns in their original form when translation would reduce precision.
+
+Do not switch languages inside one note unless the user asks for bilingual output. If a custom template declares `language`, prefer templates matching the selected note language.
+
 ## Compatibility
 
 This skill uses the shared `SKILL.md` pattern: a folder containing this file plus optional references. Do not rely on agent-specific frontmatter fields, shell injections, hooks, or tool names in the main workflow.
@@ -35,14 +51,18 @@ If the mode is unclear, ask the user whether they want a task summary or project
 
 ## Destination Priority
 
+First honor explicit destination intent from the user's current message. If the user says "knowledge base", "知识库", "Obsidian", "vault", "MOC", or asks to publish reusable knowledge, route to the configured knowledge base or Obsidian vault before considering project-local archives.
+
 Use destinations in this order:
 
-1. Project config: `.summary-skill.json`
-2. Legacy project config: `.codex/summary-skill.json`
-3. Global config: `~/.config/summary-skill/config.json`
-4. Legacy Codex global config: `~/.codex/summary-skill/config.json`
-5. Default project-local archive
-6. Global fallback archive
+1. Explicit user destination in the current request.
+2. Obsidian or knowledge-base config when the user asks for knowledge-base output.
+3. Project config: `.summary-skill.json`
+4. Legacy project config: `.codex/summary-skill.json`
+5. Global config: `~/.config/summary-skill/config.json`
+6. Legacy Codex global config: `~/.codex/summary-skill/config.json`
+7. Default project-local archive
+8. Global fallback archive
 
 Default project-local archive:
 
@@ -58,6 +78,10 @@ Global fallback archive:
 
 Use Obsidian mode when a config enables it or the user asks to write to an Obsidian vault or knowledge base.
 
+When the user explicitly asks to summarize into the knowledge base, do not default to the project-local archive. If no knowledge-base path or Obsidian vault is configured, ask for the destination path. If the user wants to continue without setting it, use the global fallback archive and clearly state that no knowledge-base path was configured.
+
+If the `obsidian-markdown` skill is available, use it for Obsidian-specific Markdown details such as properties, wikilinks, embeds, callouts, and note rendering conventions. Keep this skill responsible for summary scope, routing, template choice, and non-destructive writes.
+
 Before writing to Obsidian, know these values:
 
 - `vaultPath`
@@ -70,6 +94,7 @@ Before writing to Obsidian, know these values:
 If `vaultPath` is missing, ask the user for it. If organization style is missing, inspect the vault structure when possible and recommend a style, but let the user choose.
 
 For Obsidian-specific routing and note conventions, read `references/obsidian.md`.
+When the selected note language is Chinese, also read `references/obsidian.zh-CN.md`.
 
 ## Summary Types
 
@@ -81,15 +106,59 @@ Create only the useful outputs for the current run:
 
 Do not create a knowledge note for routine implementation work with no reusable lesson. Noise is the enemy; do not build a Markdown junk drawer.
 
+## Template Selection
+
+Use templates as flexible starting points, not rigid forms.
+
+Template priority:
+
+1. Project custom templates: `.summary-skill/templates/`
+2. Legacy project custom templates: `.codex/summary-skill/templates/`
+3. Global custom templates: `~/.config/summary-skill/templates/`
+4. Legacy Codex global templates: `~/.codex/summary-skill/templates/`
+5. Built-in templates from `references/templates.md`
+
+Before writing a summary, scan available custom templates when the directories exist. Choose the most suitable template based on:
+
+- summary mode: task, project, knowledge note, decision, debugging, release, refactor
+- scope: frontend, backend, API, UI, DevOps, architecture, shared
+- language: zh-CN, en, bilingual, or auto
+- destination: project archive, Obsidian vault, global fallback
+- user's explicit instruction
+
+If no custom template fits, use the built-in template and delete irrelevant sections. If multiple custom templates fit equally well, choose the narrower one. Ask the user only when the choice would materially change the output.
+
+Users may ask the agent to append or create templates. When doing so:
+
+- Add project-specific templates under `.summary-skill/templates/` unless the user asks for a global template.
+- Add global templates under `~/.config/summary-skill/templates/`.
+- Do not overwrite an existing template silently.
+- Include short metadata at the top of each template so future agents can select it.
+- Keep templates concise; do not turn them into policy documents.
+
+## Non-Destructive Writes
+
+Never overwrite an existing summary note unless the user explicitly asks to update that note.
+
+If two summaries refer to the same file, project, or milestone but from different contexts:
+
+- Create separate notes when the context differs meaningfully, such as frontend vs backend, API vs UI, or task vs project.
+- Add a unique suffix to the filename when needed, such as `-frontend`, `-backend`, `-api`, `-ui`, or a short timestamp suffix.
+- Keep a shared `SUMMARY_INDEX.md` or MOC as the place that links related notes together.
+- If the user asks for a single merged note, read the existing note first and append or merge sections instead of replacing the whole file.
+
+Treat summaries as append-only records by default. Overwrite only when the user explicitly wants a replacement.
+
 ## Workflow
 
 1. Determine whether the user wants a task summary or project summary.
 2. Scan before deciding: inspect available configs, existing summary folders, docs, project structure, recent commits, changed files, and Obsidian vault shape when relevant.
-3. Resolve destination configuration using the priority order.
-4. If needed, ask one concise question to resolve missing destination, Obsidian vault, organization style, or summary scope.
-5. Decide whether the work contains reusable knowledge worth extracting.
-6. Write the project record, knowledge note, and index or MOC updates that are actually useful.
-7. Report the written paths and any skipped outputs with a short reason.
+3. Resolve explicit destination intent first, especially knowledge-base or Obsidian requests, then apply the priority order.
+4. If a note already exists for the same topic, decide whether to create a sibling note or merge into the existing note. Do not overwrite silently.
+5. If needed, ask one concise question to resolve missing destination, Obsidian vault, organization style, or summary scope.
+6. Decide whether the work contains reusable knowledge worth extracting.
+7. Write the project record, knowledge note, and index or MOC updates that are actually useful.
+8. Report the written paths and any skipped outputs with a short reason.
 
 ## File Naming
 
@@ -100,6 +169,14 @@ YYYY-MM-DD-short-title.md
 ```
 
 Use lowercase words separated by hyphens for English titles. For Chinese titles, keep a short readable title and avoid punctuation that is awkward in filenames.
+
+When the same base title could collide, add a short disambiguator:
+
+```text
+YYYY-MM-DD-short-title-frontend.md
+YYYY-MM-DD-short-title-backend.md
+YYYY-MM-DD-short-title-api.md
+```
 
 Maintain a project index when writing project-local summaries:
 
@@ -118,7 +195,16 @@ Project config and global config use the same shape:
   "archive": {
     "projectDir": "docs/tech-summaries",
     "writeProjectSummary": true,
-    "writeKnowledgeNotes": "auto"
+    "writeKnowledgeNotes": "auto",
+    "templateDirs": [
+      ".summary-skill/templates",
+      "~/.config/summary-skill/templates"
+    ]
+  },
+  "language": {
+    "noteLanguage": "auto",
+    "headingStyle": "auto",
+    "preserveTechnicalTerms": true
   },
   "obsidian": {
     "enabled": true,

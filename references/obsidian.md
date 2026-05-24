@@ -2,6 +2,31 @@
 
 Use this reference when writing to an Obsidian vault or when the user asks for knowledge-base output.
 
+## Explicit Knowledge-Base Requests
+
+When the user says to summarize into the knowledge base, write to the configured vault or knowledge-base path first. Do not silently write only to the project-local archive.
+
+If the knowledge-base path is missing:
+
+1. Ask the user for the vault or knowledge-base path.
+2. If the user skips configuration, write to the global fallback archive.
+3. State that the fallback was used because no knowledge-base path was configured.
+
+Project-local summaries may still be created as secondary records only when the user asks for both or the config explicitly enables dual writing.
+
+## Peer Skill Integration
+
+If `obsidian-markdown` from `kepano/obsidian-skills` is installed, use it as the source of truth for Obsidian Flavored Markdown syntax:
+
+- properties/frontmatter
+- wikilinks and aliases
+- embeds
+- callouts
+- comments
+- Obsidian-specific rendering conventions
+
+This `summary-skill` still decides what to summarize, where to route notes, which template to use, and how to avoid overwrites. Do not duplicate large chunks of `obsidian-markdown`; delegate syntax details to it when available.
+
 ## Organization Styles
 
 Let the user decide the vault organization. Recommend a style only when helpful.
