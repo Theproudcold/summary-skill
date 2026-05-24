@@ -1,0 +1,7 @@
+interface:
+  display_name: "Technical Summary"
+  short_description: "Archive technical work into project and Obsidian notes"
+  default_prompt: "Use $summary-skill to summarize the completed technical work and route durable lessons into my configured knowledge base."
+
+policy:
+  allow_implicit_invocation: true
