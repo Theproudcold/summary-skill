@@ -1,6 +1,6 @@
 # Obsidian Routing
 
-Use this reference when writing to an Obsidian vault or when the user asks for knowledge-base output.
+Use this reference when writing to an Obsidian vault or when the user asks for knowledge-base output. For destination priority, vault discovery, config shape, and write-collision rules, read `references/routing.md`.
 
 ## Explicit Knowledge-Base Requests
 
@@ -8,11 +8,23 @@ When the user says to summarize into the knowledge base, write to the configured
 
 If the knowledge-base path is missing:
 
-1. Ask the user for the vault or knowledge-base path.
-2. If the user skips configuration, write to the global fallback archive.
-3. State that the fallback was used because no knowledge-base path was configured.
+1. Search likely local vault locations before asking.
+2. Ask the user to confirm a single strong candidate or choose among multiple candidates.
+3. If no candidate is found, ask the user for the vault or knowledge-base path.
+4. If the user skips configuration, write to the global fallback archive.
+5. State that the fallback was used because no knowledge-base path was configured.
 
-Project-local summaries may still be created as secondary records only when the user asks for both or the config explicitly enables dual writing.
+Project-local summaries may still be created as secondary records only when the user asks for both or the config explicitly enables dual writing. `references/routing.md` is the source of truth for this priority order.
+
+## Vault Discovery
+
+Strong Obsidian vault signals:
+
+- A directory contains `.obsidian/`.
+- A directory contains both Markdown notes and folders such as `MOCs/`, `Knowledge/`, `Projects/`, `Areas/`, or `Resources/`.
+- Existing summary-skill config points to the path.
+
+Search common roots such as `~/Documents`, `~/Obsidian`, `~/Knowledge`, iCloud Obsidian documents, CloudStorage, Dropbox, OneDrive, and Google Drive. Prefer exact `.obsidian/` matches over folder-name guesses. See `references/routing.md` for the full search order.
 
 ## Peer Skill Integration
 

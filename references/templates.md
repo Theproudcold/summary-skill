@@ -2,7 +2,7 @@
 
 Use these templates as starting points. Keep notes concise and delete sections that do not apply.
 
-Default to Chinese headings when the user's working language is Chinese. Preserve code identifiers, commands, paths, package names, API names, logs, and error messages exactly.
+Default to the user's selected note language for headings and prose. For language selection, translated headings, and language fallback rules, read `references/language.md`.
 
 ## Custom Template Rules
 
@@ -189,16 +189,7 @@ tags:
 
 ## Language Variants
 
-If the target note should be English, translate headings but keep the same structure:
-
-- `背景` -> `Context`
-- `完成内容` -> `Completed Work`
-- `技术决策` -> `Technical Decisions`
-- `验证` -> `Verification`
-- `风险与后续` -> `Risks And Follow-Ups`
-- `关联` -> `Related`
-
-If the user asks for bilingual output, keep headings in the primary language and add short bilingual explanations inside sections. Do not duplicate the entire note in two languages unless explicitly requested.
+Use `references/language.md` as the source of truth for heading translations, bilingual behavior, and template language fallback.
 
 ## SUMMARY_INDEX Entry
 

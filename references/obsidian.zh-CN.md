@@ -1,6 +1,6 @@
 # Obsidian 中文协作指南
 
-当用户用中文工作，或明确要求中文知识库输出时，优先阅读这份参考。它补充 `references/obsidian.md`，不替代 `obsidian-markdown`。
+当用户用中文工作，或明确要求中文知识库输出时，优先阅读这份参考。它补充 `references/obsidian.md`，不替代 `obsidian-markdown`。知识库路由和路径发现以 `references/routing.md` 为准。
 
 ## 职责边界
 
@@ -8,6 +8,12 @@
 - `obsidian-markdown` 负责：Obsidian Flavored Markdown 语法细节，例如 properties、wikilinks、embeds、callouts、注释和渲染约定。
 
 不要把 `obsidian-markdown` 的大段内容复制进总结笔记。需要 Obsidian 语法细节时，调用或参考该 skill。
+
+## “我的知识库”路径发现
+
+当用户说“整理到我的知识库”“写到 Obsidian”“总结到知识库”，但没有配置路径时，不要直接写项目目录。
+
+按 `references/routing.md` 的顺序先搜索配置、当前工作区、父目录和常见 Obsidian vault 位置。优先识别包含 `.obsidian/` 的目录。如果只有一个强候选，先让用户确认再写入；如果有多个候选，列出前三个让用户选。确认后可以询问是否保存到全局配置，后面别每次都问，怪烦人的。
 
 ## 中文知识库默认风格
 
@@ -70,4 +76,3 @@ tags:
 ```
 
 MOC 应该做导航，不要把每篇笔记的完整摘要都塞进去。塞多了就成目录界的乱炖，后面谁看谁脑瓜疼。
-

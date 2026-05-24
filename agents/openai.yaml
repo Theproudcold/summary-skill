@@ -1,7 +1,7 @@
 interface:
-  display_name: "Technical Summary"
-  short_description: "Archive technical work into project and Obsidian notes"
-  default_prompt: "Use $summary-skill to summarize the completed technical work and route durable lessons into my configured knowledge base."
+  display_name: "技术总结"
+  short_description: "把技术工作归档到项目记录或知识库"
+  default_prompt: "使用 $summary-skill 总结已完成的技术工作，并把可复用经验整理到我配置的知识库。"
 
 policy:
   allow_implicit_invocation: true

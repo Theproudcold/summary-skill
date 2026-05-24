@@ -29,9 +29,12 @@ summary-skill/
 ├── assets/
 │   └── readme-overview.svg
 └── references/
+    ├── boundaries.md
     ├── compatibility.md
+    ├── language.md
     ├── obsidian.md
     ├── obsidian.zh-CN.md
+    ├── routing.md
     └── templates.md
 ```
 
@@ -41,6 +44,7 @@ summary-skill/
 
 - `帮我总结这次技术任务`
 - `总结整个项目`
+- `帮我把这个项目总结以及技术亮点整理到我的知识库里`
 - `把这次修复整理成知识库笔记`
 - `按 Obsidian 方式归档这次工作`
 
@@ -70,7 +74,7 @@ summary-skill/
 
 - `~/.local/share/summary-skill/<project-name>/`
 
-如果你要求写知识库但还没配置知识库路径，AI 应该先问路径；如果你选择跳过，才会写到全局 fallback，并说明原因。
+如果你要求写知识库但还没配置知识库路径，AI 应该先搜索常见 Obsidian vault / 知识库位置；找不到再问路径。如果你选择跳过，才会写到全局 fallback，并说明原因。
 
 ## 自定义模板
 
@@ -116,7 +120,39 @@ destination: project
 4. Obsidian Vault 现有风格
 5. 当前对话语言
 
-支持 `zh-CN`、`en`、`bilingual`、`auto`。默认推荐 `auto`，别上来就锁死，锁死了后面跨项目就别扭。
+支持 BCP-47 语言码，例如 `zh-CN`、`zh-TW`、`en`、`ja`、`ko`、`fr`、`de`、`es`、`pt-BR`，也支持 `bilingual` 和 `auto`。默认推荐 `auto`，别上来就锁死，锁死了后面跨项目就别扭。
+
+多语言触发词也会尽量识别，例如：
+
+- 中文：`总结`、`项目总结`、`技术亮点`、`整理到知识库`
+- English: `summarize`, `project summary`, `technical highlights`, `knowledge base`
+- Español: `resumir`, `resumen`, `base de conocimiento`
+- Français: `résumer`, `résumé`, `synthèse`, `base de connaissances`
+- Deutsch: `zusammenfassen`, `Zusammenfassung`, `Wissensdatenbank`
+- 日本語：`要約`、`プロジェクト要約`、`ナレッジベース`
+
+详细规则在 `references/language.md`。主文件只保留入口和导航，不把每种语言的细节都塞进 `SKILL.md`，否则越维护越像团毛线。
+
+## 边界设计
+
+`summary-skill` 只负责总结相关决策：
+
+- 识别总结意图
+- 判断任务总结还是项目总结
+- 选择归档位置
+- 选择或创建模板
+- 选择输出语言
+- 防止覆盖旧总结
+- 更新索引或 Obsidian MOC
+
+它不负责：
+
+- 改业务代码
+- 代替测试工具给出虚假验证结果
+- 复制 Obsidian Markdown 语法大全
+- 直接管理 JSON Canvas 或 Obsidian Bases
+
+这些边界写在 `references/boundaries.md`。说白了，就是别让一个 skill 又当产品经理又当后端又当知识库管理员，啥都管最后肯定乱套。
 
 ## Obsidian 支持
 
