@@ -23,13 +23,15 @@ Use this skill to turn completed technical work into useful Markdown records. Fa
 
 Read only the reference files needed for the current request:
 
-- Ambiguous ownership, unsupported requests, overwrite safety, or peer-skill handoff: `references/boundaries.md`
-- Note language, multilingual triggers, translated headings, or template language fallback: `references/language.md`
-- Knowledge-base routing, Obsidian destination discovery, config shape, or collision handling: `references/routing.md`
+- Ambiguous ownership, unsupported requests, overwrite safety, or peer-skill handoff: `references/boundaries.md`; for Chinese users also read `references/boundaries.zh-CN.md`.
+- Note language, multilingual triggers, translated headings, or template language fallback: `references/language.md`; for Chinese users also read `references/language.zh-CN.md`.
+- Knowledge-base routing, Obsidian destination discovery, config shape, or collision handling: `references/routing.md`; for Chinese knowledge-base requests also read `references/routing.zh-CN.md`.
 - Obsidian-specific routing and note conventions: `references/obsidian.md`
 - Chinese Obsidian output conventions: `references/obsidian.zh-CN.md`
 - Custom and built-in templates: `references/templates.md`
 - Codex, Claude Code, and OpenCode install notes: `references/compatibility.md`
+
+When the user works in Chinese or asks for Chinese knowledge-base output, prefer the corresponding `*.zh-CN.md` reference when it exists.
 
 ## Compatibility
 

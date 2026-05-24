@@ -30,11 +30,14 @@ summary-skill/
 │   └── readme-overview.svg
 └── references/
     ├── boundaries.md
+    ├── boundaries.zh-CN.md
     ├── compatibility.md
     ├── language.md
+    ├── language.zh-CN.md
     ├── obsidian.md
     ├── obsidian.zh-CN.md
     ├── routing.md
+    ├── routing.zh-CN.md
     └── templates.md
 ```
 
@@ -131,7 +134,7 @@ destination: project
 - Deutsch: `zusammenfassen`, `Zusammenfassung`, `Wissensdatenbank`
 - 日本語：`要約`、`プロジェクト要約`、`ナレッジベース`
 
-详细规则在 `references/language.md`。主文件只保留入口和导航，不把每种语言的细节都塞进 `SKILL.md`，否则越维护越像团毛线。
+详细规则在 `references/language.md`。中文场景优先看 `references/language.zh-CN.md`，它专门处理简体、繁体、双语和技术名词保留。
 
 ## 边界设计
 
@@ -152,7 +155,18 @@ destination: project
 - 复制 Obsidian Markdown 语法大全
 - 直接管理 JSON Canvas 或 Obsidian Bases
 
-这些边界写在 `references/boundaries.md`。说白了，就是别让一个 skill 又当产品经理又当后端又当知识库管理员，啥都管最后肯定乱套。
+这些边界写在 `references/boundaries.md`。中文用户的高频表达和默认判断写在 `references/boundaries.zh-CN.md`。说白了，就是别让一个 skill 又当产品经理又当后端又当知识库管理员，啥都管最后肯定乱套。
+
+## 中文参考文件
+
+当用户用中文工作，或明确要求中文知识库输出时，Skill 会优先读取对应的中文参考：
+
+- `references/routing.zh-CN.md`：处理“我的知识库”“整理到知识库”“写到 Obsidian”等中文路由。
+- `references/boundaries.zh-CN.md`：处理中文请求里的职责边界和默认判断。
+- `references/language.zh-CN.md`：处理简体、繁体、双语、技术名词保留。
+- `references/obsidian.zh-CN.md`：处理中文 Obsidian 笔记格式。
+
+这里不是为了搞两套规则，而是把中文用户最容易踩坑的地方单独写清楚。否则 AI 一着急就把“我的知识库”理解成项目 `docs/`，那可真是精准跑偏。
 
 ## Obsidian 支持
 
